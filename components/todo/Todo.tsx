@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useToast } from "@/components/ui/toaster";
 
 interface Todo {
   id: string;
@@ -15,6 +16,7 @@ function Todo() {
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { addToast } = useToast();
 
   // Fetch all todos on mount
   useEffect(() => {
@@ -30,6 +32,7 @@ function Todo() {
       setTodos(data);
     } catch (err) {
       setError("Could not load todos. Is the database running?");
+      addToast("Could not load todos. Is the database running?", "error");
       console.error(err);
     } finally {
       setLoading(false);
@@ -52,41 +55,27 @@ function Todo() {
       const newTodo: Todo = await res.json();
       setTodos((prev) => [newTodo, ...prev]);
       setInput("");
+      addToast(`Added: "${newTodo.title}"`, "success");
     } catch (err) {
       setError("Failed to add todo.");
+      addToast("Failed to create todo item.", "error");
       console.error(err);
     } finally {
       setAdding(false);
     }
   }
 
-  async function handleToggle(todo: Todo) {
-    // Optimistic update
-    setTodos((prev) =>
-      prev.map((t) => (t.id === todo.id ? { ...t, completed: !t.completed } : t))
-    );
-    try {
-      const res = await fetch(`/api/todos/${todo.id}`, { method: "PATCH" });
-      if (!res.ok) throw new Error("Failed to update");
-      const updated: Todo = await res.json();
-      setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
-    } catch (err) {
-      // Revert on failure
-      setTodos((prev) =>
-        prev.map((t) => (t.id === todo.id ? { ...t, completed: todo.completed } : t))
-      );
-      setError("Failed to update todo.");
-      console.error(err);
-    }
-  }
 
   async function handleDelete(id: string) {
     // Optimistic update
+    const todoToDelete = todos.find((t) => t.id === id);
     setTodos((prev) => prev.filter((t) => t.id !== id));
     try {
       const res = await fetch(`/api/todos/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Failed to delete");
+      addToast(todoToDelete ? `Deleted "${todoToDelete.title}"` : "Todo deleted.", "success");
     } catch (err) {
+      addToast("Failed to delete todo.", "error");
       setError("Failed to delete todo.");
       await fetchTodos(); // Refetch to restore state
       console.error(err);
@@ -148,23 +137,6 @@ function Todo() {
                 key={todo.id}
                 className="flex items-center gap-3 px-4 py-3 border border-gray-100 rounded-xl hover:bg-gray-50 transition-colors group"
               >
-                {/* Checkbox */}
-                <button
-                  onClick={() => handleToggle(todo)}
-                  className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${
-                    todo.completed
-                      ? "bg-blue-600 border-blue-600 text-white"
-                      : "border-gray-300 hover:border-blue-400"
-                  }`}
-                  aria-label={todo.completed ? "Mark incomplete" : "Mark complete"}
-                >
-                  {todo.completed && (
-                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  )}
-                </button>
-
                 {/* Title */}
                 <span
                   className={`flex-1 text-sm ${

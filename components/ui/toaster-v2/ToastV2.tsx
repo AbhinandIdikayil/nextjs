@@ -26,15 +26,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
     const addToast = ({ title = 'notification message', position = 'top-center' }: { title: string, position: position }) => {
         const id = Math.floor(Math.random() * 100000).toString()
-        setToasts((prev) => [...prev, { id: id, title, position }])
+        setToasts((prev) => [{ id: id, title, position }, ...prev])
         setTimeout(() => {
             removeToast(id)
         }, 3000);
     }
 
     const removeToast = (id: string) => {
-        const filteredToasts = toasts?.filter(obj => obj.id !== id);
-        setToasts(filteredToasts);
+        setToasts((prev) => prev.filter((obj) => obj.id !== id));
     }
 
     return (
@@ -42,7 +41,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             {children}
             <div className="fixed inset-0 z-9999 pointer-events-none">
                 {/* top left */}
-                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                <div className="absolute top-4 left-4">
                     {toasts
                         .filter(t => t.position === "top-left")
                         .map(t => (
@@ -55,28 +54,45 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 </div>
 
                 {/* top center */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col gap-2">
+                <div className="absolute top-4 left-1/2 -translate-x-1/2">
                     {toasts
                         .filter(t => t.position === "top-center")
-                        .map(t => (
-                            <ToastItem
+                        .map((t, index) => (
+                            <div
                                 key={t.id}
-                                title={t.title}
-                                onClose={() => removeToast(t.id)}
-                            />
+                                className="absolute top-4 left-1/2 -translate-x-1/2"
+                                style={{
+                                    zIndex: index + 1,
+                                }}
+                            >
+                                <ToastItem
+                                    key={t.id}
+                                    title={t.title}
+                                    onClose={() => removeToast(t.id)}
+                                />
+                            </div>
                         ))}
                 </div>
 
                 {/* top right */}
-                <div className="absolute top-4 right-4 flex flex-col gap-2">
+                <div className="absolute top-4 right-4">
                     {toasts
                         .filter(t => t.position === "top-right")
-                        .map(t => (
-                            <ToastItem
+                        .map((t, index) => (
+                            <div
                                 key={t.id}
-                                title={t.title}
-                                onClose={() => removeToast(t.id)}
-                            />
+                                className="absolute top-0 right-0"
+                                style={{
+                                    zIndex: index + 1,
+                                }}
+                            >
+
+                                <ToastItem
+                                    // key={t.id}
+                                    title={t.title}
+                                    onClose={() => removeToast(t.id)}
+                                />
+                            </div>
                         ))}
                 </div>
             </div >

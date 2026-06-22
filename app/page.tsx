@@ -1,5 +1,6 @@
 'use client'
 
+import RateStar from "@/components/star/RateStar";
 import { useToast } from "@/components/ui/toaster-v2/ToastV2";
 import Image from "next/image";
 
@@ -73,6 +74,7 @@ export default function Home() {
         >
           toast
         </button>
+        <RateStar />
       </main>
     </div>
   );

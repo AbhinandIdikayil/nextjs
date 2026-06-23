@@ -9,11 +9,21 @@ function RateStar() {
     );
     console.log(arr)
     const onClick = (i: number) => {
-        setArray(prev =>
-            prev.map((obj, index) => ({
+        setArray(prev => {
+
+            if (prev.find((obj, index) => index == i && obj.value == true)) {
+                return prev.map((obj, index) => ({
+                    ...obj,
+                    value: false,
+                }))
+            }
+
+            return prev.map((obj, index) => ({
                 ...obj,
                 value: index <= i,
             }))
+        }
+
         );
     };
     return (

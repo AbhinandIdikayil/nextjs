@@ -1,87 +1,132 @@
 'use client'
 
-import Debounce from "@/components/debounce/Debounce";
-import DebounceApi from "@/components/debounce/DebounceApi";
-import RateStar from "@/components/star/RateStar";
-import { useToast } from "@/components/ui/toaster-v2/ToastV2";
-import Image from "next/image";
+import Autocomplete from "@/components/autocomplete/Autocomplete"
+import Debounce from "@/components/debounce/Debounce"
+import DebounceApi from "@/components/debounce/DebounceApi"
+import Drag from "@/components/drag/Drag"
+import RateStar from "@/components/star/RateStar"
+import { useToast } from "@/components/ui/toaster-v2/ToastV2"
 
 export default function Home() {
+  const toast = useToast()
 
-  const toast = useToast();
   const onClick = () => {
-    toast.addToast({ title: 'hai', position: "top-center" })
+    toast.addToast({ title: 'hai', position: 'top-center' })
   }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-39.5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/8 px-5 transition-colors hover:border-transparent hover:bg-black/4 dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-39.5"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-        <button
-        className="bg-red-600 text-white  px-2 rounded-sm "
-          onClick={onClick} 
-        >
-          toast
-        </button>
-        <RateStar />
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.16),_transparent_30%),radial-gradient(circle_at_right,_rgba(59,130,246,0.14),_transparent_24%),linear-gradient(180deg,_#f8fafc_0%,_#eef2ff_100%)] text-slate-900">
+      <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <section className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+          <div className="grid gap-10 px-6 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-10">
+            <div className="flex flex-col justify-between gap-8">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
+                  Interactive UI playground
+                </div>
+                <h1 className="mt-5 max-w-xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+                  A polished workspace for testing UI patterns in one place.
+                </h1>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+                  The page now reads like a small product shell instead of a starter template, with a stronger hierarchy,
+                  softer surfaces, and better spacing for each demo component.
+                </p>
+              </div>
 
-        <Debounce />
+              <div className="flex flex-wrap gap-3">
+                <button
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  onClick={onClick}
+                >
+                  Trigger toast
+                </button>
+                <a
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+                  href="#showcase"
+                >
+                  Jump to demos
+                </a>
+              </div>
+            </div>
 
-        <DebounceApi />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-3xl border border-slate-200 bg-slate-950 p-5 text-white shadow-lg">
+                <p className="text-sm text-slate-300">Focus</p>
+                <p className="mt-3 text-3xl font-semibold">UI clarity</p>
+                <p className="mt-2 text-sm leading-6 text-slate-400">
+                  Each component is framed like a product card so the page feels deliberate.
+                </p>
+              </div>
+              <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 shadow-lg">
+                <p className="text-sm text-emerald-700">Accent</p>
+                <p className="mt-3 text-3xl font-semibold text-slate-950">Soft motion</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  The gradient background and glass panels add depth without getting noisy.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section id="showcase" className="grid gap-6 lg:grid-cols-2">
+          <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">Feedback</p>
+                <h2 className="mt-1 text-xl font-semibold text-slate-950">Toast interaction</h2>
+              </div>
+              <button
+                className="rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-500"
+                onClick={onClick}
+              >
+                Show toast
+              </button>
+            </div>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">
+              A clean primary action gives the page a clear place to test the notification system.
+            </p>
+          </article>
+
+          <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-700">Utilities</p>
+            <h2 className="mt-1 text-xl font-semibold text-slate-950">Rate, debounce, and async demos</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+              These controls are grouped into a calmer panel so they read as part of the same system instead of isolated widgets.
+            </p>
+          </article>
+
+          <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-700">Rating</p>
+            <div className="mt-4">
+              <RateStar />
+            </div>
+          </article>
+
+          <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">Debounce</p>
+            <div className="mt-4 space-y-6">
+              <Debounce />
+              <DebounceApi />
+            </div>
+          </article>
+
+          <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">Autocomplete</p>
+            <div className="mt-4 space-y-6">
+              <Autocomplete />
+            </div>
+          </article>
+
+
+        </section>
+        <article className="rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">Autocomplete</p>
+          <div className="mt-4 space-y-6">
+            <Drag />
+          </div>
+        </article>
       </main>
     </div>
-  );
+  )
 }

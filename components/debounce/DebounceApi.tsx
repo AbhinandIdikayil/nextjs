@@ -5,6 +5,9 @@ function DebounceApi() {
     const [users, setUsers] = useState<any[]>([]);
 
     useEffect(() => {
+        if(input?.trim()?.length == 0){
+            return;
+        }
         const timer = setTimeout(async () => {
             const res = await fetch(`https://dummyjson.com/users/search?q=${input}`);
             const data = await res.json();

@@ -1,5 +1,7 @@
 'use client'
 
+import Debounce from "@/components/debounce/Debounce";
+import DebounceApi from "@/components/debounce/DebounceApi";
 import RateStar from "@/components/star/RateStar";
 import { useToast } from "@/components/ui/toaster-v2/ToastV2";
 import Image from "next/image";
@@ -75,6 +77,10 @@ export default function Home() {
           toast
         </button>
         <RateStar />
+
+        <Debounce />
+
+        <DebounceApi />
       </main>
     </div>
   );
